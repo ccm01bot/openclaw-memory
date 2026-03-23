@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-03-10T08:40:00-07:00",
+  "unix_time": 1771642800,
+  "session_id": "agent:main:main",
+  "timezone": "America/Los_Angeles",
+  "system": {
+    "runtime": "agent=main",
+    "host": "julien's Mac mini",
+    "repo": "/Users/franzccm/.openclaw/workspace",
+    "os": "Darwin 24.6.0 (arm64)",
+    "node": "v25.6.1",
+    "model": "moonshot/kimi-k2.5",
+    "default_model": "moonshot/kimi-k2.5",
+    "shell": "zsh",
+    "channel": "telegram"
+  },
+  "active_tasks": [],
+  "recent_conversations": [
+    {
+      "timestamp": "2026-03-10T08:40:00-07:00",
+      "role": "system",
+      "type": "cron_trigger",
+      "summary": "Session Auto-Save - Every 5 Minutes"
+    }
+  ],
+  "last_heartbeat": null,
+  "cron_jobs_active": [
+    "Session Auto-Save (Every 5 Minutes)",
+    "CCM Compliance Check (Daily 8am CET)"
+  ],
+  "metadata": {
+    "backup_version": "1.0",
+    "cron_job_id": "4b4261ca-fb3e-4538-b85e-a56cccbeb10a",
+    "auto_save_enabled": true
+  }
+}

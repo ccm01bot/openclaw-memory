@@ -1,0 +1,1 @@
+/Users/franzccm/.openclaw/agents/main/WHISPER_PROTOCOL.md

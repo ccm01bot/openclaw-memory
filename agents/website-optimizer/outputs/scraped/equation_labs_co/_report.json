@@ -1,0 +1,19 @@
+{
+  "url": "https://equation-labs.co",
+  "scraped_at": "2026-03-10T07:48:16.442Z",
+  "fetch_method": "nodejs",
+  "output_dir": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/equation_labs_co",
+  "summary": {
+    "title": "Equation Labs",
+    "description": "Transforming waste into clean, carbon-negative energy with modular gasification technology for decentralized, sustainable solutions.",
+    "word_count": 89,
+    "seo_score": 35,
+    "compliance_score": 15,
+    "overall_rating": "POOR"
+  },
+  "files": {
+    "html": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/equation_labs_co/index.html",
+    "analysis": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/equation_labs_co/_analysis.json",
+    "compliance": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/equation_labs_co/_compliance.json"
+  }
+}

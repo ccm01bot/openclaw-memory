@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Optimizer Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #333; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 40px 20px; }
+        header { background: white; border-radius: 20px; padding: 40px; margin-bottom: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .agent-header { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+        .agent-avatar { width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+        .agent-info h1 { font-size: 32px; color: #1a1a2e; margin-bottom: 5px; }
+        .agent-info p { color: #666; font-size: 16px; }
+        .status-badge { display: inline-block; background: #10b981; color: white; padding: 8px 16px; border-radius: 50px; font-size: 14px; font-weight: 600; margin-left: auto; }
+        .panel { background: white; border-radius: 16px; padding: 30px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .panel h2 { font-size: 20px; color: #1a1a2e; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #374151; }
+        .form-group input, .form-group select { width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; }
+        .action-btn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 14px 28px; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .action-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(102,126,234,0.3); }
+        .action-btn.secondary { background: #f3f4f6; color: #374151; }
+        .action-btn.success { background: #10b981; }
+        .button-group { display: flex; gap: 12px; flex-wrap: wrap; }
+        .result-box { background: #f9fafb; border: 2px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-top: 20px; display: none; }
+        .result-box.active { display: block; }
+        .result-box.success { background: #d1fae5; border-color: #10b981; }
+        .result-box.error { background: #fee2e2; border-color: #ef4444; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; }
+        .tab { padding: 10px 20px; background: none; border: none; font-size: 15px; font-weight: 600; color: #6b7280; cursor: pointer; border-radius: 8px; transition: all 0.2s; }
+        .tab:hover { background: #f3f4f6; }
+        .tab.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .website-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
+        .website-card { background: #f9fafb; border: 2px solid #e5e7eb; border-radius: 12px; padding: 15px; cursor: pointer; transition: all 0.2s; }
+        .website-card:hover { border-color: #667eea; transform: translateY(-2px); }
+        .website-card h4 { color: #1a1a2e; margin-bottom: 5px; }
+        .website-card p { color: #6b7280; font-size: 13px; }
+        .loading { display: inline-block; width: 20px; height: 20px; border: 3px solid rgba(255,255,255,.3); border-radius: 50%; border-top-color: #fff; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .score-big { font-size: 48px; font-weight: 800; color: #667eea; }
+        .article-preview { background: #f9fafb; padding: 20px; border-radius: 10px; border: 1px solid #e5e7eb; }
+        .article-preview iframe { width: 100%; height: 500px; border: none; border-radius: 8px; background: white; }
+        .success-banner { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+        .file-list { background: white; padding: 15px; border-radius: 8px; margin-top: 15px; }
+        .file-item { padding: 10px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }
+        .file-item:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="agent-header">
+                <div class="agent-avatar">🌐</div>
+                <div class="agent-info">
+                    <h1>Website Optimizer</h1>
+                    <p>SEO Analysis & Auto-Content Generation</p>
+                </div>
+                <span class="status-badge">● Active</span>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('scrape')">🕷️ Scrape</button>
+            <button class="tab" onclick="switchTab('analyze')">🔍 SEO</button>
+            <button class="tab" onclick="switchTab('content')">✍️ Content</button>
+            <button class="tab" onclick="switchTab('compliance')">⚖️ Compliance</button>
+        </div>
+
+        <!-- CONTENT TAB - AUTO-PUBLISH -->
+        <div id="content-tab" class="tab-content">
+            <div class="panel">
+                <h2>✍️ Generate & Publish SEO Article</h2>
+                <p style="color:#666;margin-bottom:20px;">Generate a complete SEO-optimized article and automatically publish it to your website.</p>
+                
+                <div class="form-group">
+                    <label>Article Topic</label>
+                    <input type="text" id="content-topic" placeholder="e.g., Benefits of Carbon Capture Technology">
+                </div>
+                
+                <div class="form-group">
+                    <label>Keywords (comma-separated)</label>
+                    <input type="text" id="content-keywords" placeholder="carbon capture, climate tech, sustainability">
+                </div>
+                
+                <div class="form-group">
+                    <label>Target Website</label>
+                    <select id="content-website">
+                        <option value="ccm">CCM Technology (ccm-technology.com)</option>
+                        <option value="eql">EQL (equation-labs.co)</option>
+                        <option value="zerox">Zero-X (zero-x.co)</option>
+                        <option value="exventure">EX Venture (exventure.co)</option>
+                        <option value="gemino">GEMINO AI (gemino.ai)</option>
+                        <option value="default">General Output</option>
+                    </select>
+                </div>
+                
+                <div class="button-group">
+                    <button class="action-btn success" onclick="generateAndPublish()">
+                        🚀 Generate & Publish Now
+                    </button>
+                    <button class="action-btn secondary" onclick="previewOnly()">
+                        👁️ Preview Only
+                    </button>
+                </div>
+                
+                <div id="content-result" class="result-box">
+                    <!-- Results will appear here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Other tabs... -->
+        <div id="scrape-tab" class="tab-content active">
+            <div class="panel">
+                <h2>🕷️ Scrape & Analyze Website</h2>
+                <div class="form-group">
+                    <label>Website URL</label>
+                    <input type="url" id="scrape-url" placeholder="https://example.com">
+                </div>
+                <div class="button-group">
+                    <button class="action-btn" onclick="scrapeNow()">🕷️ Scrape & Analyze</button>
+                </div>
+                <div class="website-grid">
+                    <div class="website-card" onclick="setUrl('https://ccm-technology.com')"><h4>CCM Tech</h4></div>
+                    <div class="website-card" onclick="setUrl('https://equation-labs.co')"><h4>EQL</h4></div>
+                    <div class="website-card" onclick="setUrl('https://zero-x.co')"><h4>Zero-X</h4></div>
+                    <div class="website-card" onclick="setUrl('https://gemino.ai')"><h4>GEMINO</h4></div>
+                </div>
+                <div id="scrape-result" class="result-box"></div>
+            </div>
+        </div>
+
+        <div id="analyze-tab" class="tab-content">
+            <div class="panel">
+                <h2>🔍 SEO Analysis</h2>
+                <div class="form-group">
+                    <label>Website URL</label>
+                    <input type="url" id="analyze-url" placeholder="https://example.com">
+                </div>
+                <div class="button-group">
+                    <button class="action-btn" onclick="analyzeNow()">🔍 Analyze SEO</button>
+                </div>
+                <div id="analyze-result" class="result-box"></div>
+            </div>
+        </div>
+
+        <div id="compliance-tab" class="tab-content">
+            <div class="panel">
+                <h2>⚖️ Compliance Check</h2>
+                <div class="form-group">
+                    <label>Website URL</label>
+                    <input type="url" id="compliance-url" placeholder="https://example.com">
+                </div>
+                <div class="button-group">
+                    <button class="action-btn" onclick="complianceNow()">⚖️ Check Compliance</button>
+                </div>
+                <div id="compliance-result" class="result-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tab + '-tab').classList.add('active');
+        }
+
+        function setUrl(url) {
+            document.getElementById('scrape-url').value = url;
+            document.getElementById('analyze-url').value = url;
+            document.getElementById('compliance-url').value = url;
+        }
+
+        function showLoading(btn, text) {
+            btn.innerHTML = '<span class="loading"></span> ' + text;
+            btn.disabled = true;
+        }
+
+        function resetBtn(btn, text) {
+            btn.innerHTML = text;
+            btn.disabled = false;
+        }
+
+        // GENERATE AND PUBLISH ARTICLE
+        async function generateAndPublish() {
+            const topic = document.getElementById('content-topic').value;
+            const keywords = document.getElementById('content-keywords').value;
+            const website = document.getElementById('content-website').value;
+            
+            if (!topic) return alert('Enter a topic!');
+            
+            const btn = event.target;
+            showLoading(btn, 'Generating & Publishing...');
+            
+            const resultBox = document.getElementById('content-result');
+            resultBox.className = 'result-box active';
+            resultBox.innerHTML = '<div style="text-align:center;padding:40px;"><span class="loading"></span> Creating SEO-optimized article...</div>';
+            
+            try {
+                const res = await fetch('/api/website-content', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({topic, keywords, website, publish: true})
+                });
+                const data = await res.json();
+                
+                if (data.error) {
+                    resultBox.className = 'result-box active error';
+                    resultBox.innerHTML = `<div style="color:#ef4444;"><strong>Error:</strong> ${data.error}</div>`;
+                } else {
+                    resultBox.className = 'result-box active success';
+                    
+                    let html = `
+                        <div class="success-banner">
+                            <h3 style="margin:0 0 10px 0;">✅ Article Generated & Published!</h3>
+                            <p style="margin:0;"><strong>${data.topic}</strong> has been created and deployed to ${data.website}</p>
+                        </div>
+                        
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;">
+                            <div style="background:#dbeafe;padding:15px;border-radius:10px;">
+                                <h4 style="color:#1e40af;margin:0 0 10px 0;">📊 Article Stats</h4>
+                                <p style="margin:5px 0;"><strong>Word Count:</strong> ${data.wordCount} words</p>
+                                <p style="margin:5px 0;"><strong>SEO Optimized:</strong> ✅ Yes</p>
+                                <p style="margin:5px 0;"><strong>Schema Markup:</strong> ✅ Included</p>
+                                <p style="margin:5px 0;"><strong>Meta Tags:</strong> ✅ Complete</p>
+                            </div>
+                            <div style="background:#d1fae5;padding:15px;border-radius:10px;">
+                                <h4 style="color:#065f46;margin:0 0 10px 0;">🚀 Published To</h4>
+                                <p style="margin:5px 0;"><strong>Website:</strong> ${data.website}</p>
+                                <p style="margin:5px 0;"><strong>File:</strong> ${data.published ? data.published.filePath.split('/').pop() : 'N/A'}</p>
+                                <p style="margin:5px 0;"><strong>URL Path:</strong> ${data.published ? data.published.url : 'N/A'}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="file-list">
+                            <h4 style="margin:0 0 15px 0;">📁 Generated Files</h4>
+                            <div class="file-item">
+                                <span>🌐 HTML Version (Production Ready)</span>
+                                <code style="background:#f3f4f6;padding:4px 8px;border-radius:4px;font-size:12px;">${data.htmlOutput}</code>
+                            </div>
+                            <div class="file-item">
+                                <span>📝 Markdown Version (For Editing)</span>
+                                <code style="background:#f3f4f6;padding:4px 8px;border-radius:4px;font-size:12px;">${data.mdOutput}</code>
+                            </div>
+                        </div>
+                        
+                        <h4 style="margin:20px 0 10px 0;">👁️ Article Preview</h4>
+                        <div class="article-preview">
+                            <iframe id="article-iframe-${Date.now()}" style="width:100%;height:500px;border:1px solid #ddd;border-radius:8px;background:white;"></iframe>
+                        </div>
+                        
+                        <div style="margin-top:20px;display:flex;gap:10px;">
+                            <button class="action-btn" onclick="downloadFile('${data.htmlOutput}')">📥 Download HTML</button>
+                            <button class="action-btn secondary" onclick="downloadFile('${data.mdOutput}')">📥 Download Markdown</button>
+                        </div>
+                    `;
+                    
+                    resultBox.innerHTML = html;
+                    
+                    // Load article into iframe using blob URL
+                    setTimeout(() => {
+                        const iframe = resultBox.querySelector('iframe[id^="article-iframe-"]');
+                        if (iframe && data.article) {
+                            const blob = new Blob([data.article], {type: 'text/html'});
+                            iframe.src = URL.createObjectURL(blob);
+                        }
+                    }, 10);
+                }
+            } catch (e) {
+                resultBox.className = 'result-box active error';
+                resultBox.innerHTML = `<div style="color:#ef4444;">Error: ${e.message}</div>`;
+            }
+            
+            resetBtn(btn, '🚀 Generate & Publish Now');
+        }
+
+        // PREVIEW ONLY (No Publish)
+        async function previewOnly() {
+            const topic = document.getElementById('content-topic').value;
+            const keywords = document.getElementById('content-keywords').value;
+            
+            if (!topic) return alert('Enter a topic!');
+            
+            const btn = event.target;
+            showLoading(btn, 'Generating Preview...');
+            
+            const resultBox = document.getElementById('content-result');
+            resultBox.className = 'result-box active';
+            resultBox.innerHTML = '<div style="text-align:center;padding:40px;">Generating preview...</div>';
+            
+            try {
+                const res = await fetch('/api/website-content', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({topic, keywords, publish: false})
+                });
+                const data = await res.json();
+                
+                if (data.error) {
+                    resultBox.className = 'result-box active error';
+                    resultBox.innerHTML = `<div style="color:#ef4444;">${data.error}</div>`;
+                } else {
+                    resultBox.className = 'result-box active';
+                    resultBox.innerHTML = `
+                        <h3 style="margin-bottom:15px;">👁️ Preview: ${data.topic}</h3>
+                        <p><strong>Word Count:</strong> ${data.wordCount} words</p>
+                        <div class="article-preview" style="margin-top:15px;">
+                            <iframe id="preview-iframe" style="width:100%;height:500px;border:1px solid #ddd;border-radius:8px;background:white;"></iframe>
+                        </div>
+                        <div style="margin-top:15px;">
+                            <button class="action-btn success" onclick="generateAndPublish()">✅ Now Publish This Article</button>
+                        </div>
+                    `;
+                    
+                    // Load article into iframe
+                    setTimeout(() => {
+                        const iframe = document.getElementById('preview-iframe');
+                        if (iframe && data.article) {
+                            const blob = new Blob([data.article], {type: 'text/html'});
+                            iframe.src = URL.createObjectURL(blob);
+                        }
+                    }, 10);
+                }
+            } catch (e) {
+                resultBox.className = 'result-box active error';
+                resultBox.innerHTML = `<div style="color:#ef4444;">Error: ${e.message}</div>`;
+            }
+            
+            resetBtn(btn, '👁️ Preview Only');
+        }
+
+        function downloadFile(path) {
+            // Create a temporary link to download the file
+            const link = document.createElement('a');
+            link.href = '/website/download?file=' + encodeURIComponent(path);
+            link.download = path.split('/').pop();
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // SCRAPE
+        async function scrapeNow() {
+            const url = document.getElementById('scrape-url').value;
+            if (!url) return alert('Enter URL!');
+            
+            const btn = event.target;
+            showLoading(btn, 'Scraping & Optimizing...');
+            
+            const resultBox = document.getElementById('scrape-result');
+            resultBox.className = 'result-box active';
+            resultBox.innerHTML = '<div style="text-align:center;padding:40px;"><span class="loading"></span> Scraping and applying SEO optimizations...</div>';
+            
+            try {
+                const res = await fetch('/api/website-scrape', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({url})
+                });
+                const data = await res.json();
+                
+                if (data.error) {
+                    resultBox.innerHTML = `<div style="color:#ef4444;">${data.error}</div>`;
+                    resultBox.className = 'result-box active error';
+                } else {
+                    const beforeColor = data.original_score >= 60 ? '#10b981' : data.original_score >= 40 ? '#f59e0b' : '#ef4444';
+                    const afterColor = data.improved_score >= 60 ? '#10b981' : data.improved_score >= 40 ? '#f59e0b' : '#ef4444';
+                    
+                    resultBox.innerHTML = `
+                        <div style="background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);color:white;padding:20px;border-radius:12px;margin-bottom:20px;">
+                            <h3 style="margin:0 0 15px 0;">🚀 SEO Optimization Complete!</h3>
+                            <div style="display:flex;justify-content:space-around;text-align:center;">
+                                <div>
+                                    <div style="font-size:14px;opacity:0.8;">Before</div>
+                                    <div style="font-size:36px;font-weight:800;">${data.original_score}</div>
+                                </div>
+                                <div style="font-size:40px;">→</div>
+                                <div>
+                                    <div style="font-size:14px;opacity:0.8;">After</div>
+                                    <div style="font-size:36px;font-weight:800;">${data.improved_score}</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:14px;opacity:0.8;">Improvement</div>
+                                    <div style="font-size:36px;font-weight:800;color:#4ade80;">+${data.score_improvement}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px;">
+                            <div style="background:#fee2e2;padding:15px;border-radius:10px;border-left:4px solid #ef4444;">
+                                <h4 style="color:#991b1b;margin:0 0 10px 0;">❌ Issues Found</h4>
+                                <ul style="margin:0;font-size:14px;color:#7f1d1d;">
+                                    ${data.summary.changes.filter(c => c.includes('MISSING') || c.includes('Missing')).map(c => `<li>${c.replace('✅', '').trim()}</li>`).join('') || '<li>No critical issues</li>'}
+                                </ul>
+                            </div>
+                            <div style="background:#d1fae5;padding:15px;border-radius:10px;border-left:4px solid #10b981;">
+                                <h4 style="color:#065f46;margin:0 0 10px 0;">✅ Fixes Applied</h4>
+                                <ul style="margin:0;font-size:14px;color:#047857;">
+                                    ${data.summary.changes.slice(0, 6).map(c => `<li>${c.replace('✅', '').trim()}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div style="background:#f9fafb;padding:15px;border-radius:10px;margin-bottom:15px;">
+                            <h4 style="margin:0 0 10px 0;">📁 Generated Files</h4>
+                            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                                <a href="file://${data.files.original}" style="background:#fee2e2;color:#991b1b;padding:8px 15px;border-radius:6px;text-decoration:none;font-size:13px;">📄 Original</a>
+                                <a href="file://${data.files.improved}" style="background:#d1fae5;color:#065f46;padding:8px 15px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;">⭐ USE THIS (Optimized)</a>
+                                <a href="file://${data.files.report}" style="background:#dbeafe;color:#1e40af;padding:8px 15px;border-radius:6px;text-decoration:none;font-size:13px;">📊 Full Report</a>
+                            </div>
+                        </div>
+                        
+                        <div style="background:#fef3c7;padding:15px;border-radius:10px;border-left:4px solid #f59e0b;">
+                            <h4 style="color:#92400e;margin:0 0 5px 0;">💡 Next Step</h4>
+                            <p style="margin:0;color:#78350f;font-size:14px;">Use the <strong>Optimized</strong> file above - it's ready to deploy with all SEO fixes applied!</p>
+                        </div>
+                    `;
+                    resultBox.className = 'result-box active success';
+                }
+            } catch (e) {
+                resultBox.innerHTML = `<div style="color:#ef4444;">Error: ${e.message}</div>`;
+                resultBox.className = 'result-box active error';
+            }
+            
+            resetBtn(btn, '🕷️ Scrape & Analyze');
+        }
+
+        // ANALYZE
+        async function analyzeNow() {
+            const url = document.getElementById('analyze-url').value;
+            if (!url) return alert('Enter URL!');
+            
+            const btn = event.target;
+            showLoading(btn, 'Analyzing...');
+            
+            const resultBox = document.getElementById('analyze-result');
+            resultBox.className = 'result-box active';
+            resultBox.innerHTML = 'Analyzing...';
+            
+            try {
+                const res = await fetch('/api/website-analyze', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({url})
+                });
+                const data = await res.json();
+                
+                if (data.error) {
+                    resultBox.innerHTML = `<div style="color:#ef4444;">${data.error}</div>`;
+                    resultBox.className = 'result-box active error';
+                } else {
+                    const score = data.summary?.scores?.overall || data.scores?.overall || 0;
+                    const rating = data.summary?.rating || data.rating || 'Unknown';
+                    const improvements = data.improvements || data.summary?.improvements;
+                    const color = score >= 80 ? '#10b981' : score >= 60 ? '#f59e0b' : '#ef4444';
+                    const grade = score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 70 ? 'C' : score >= 60 ? 'D' : 'F';
+                    
+                    let html = `
+                        <div class="success-banner" style="background: linear-gradient(135deg, ${color} 0%, ${color}dd 100%);">
+                            <h3 style="margin:0 0 10px 0;">🔍 SEO Analysis Complete</h3>
+                            <p style="margin:0;"><strong>${data.url || url}</strong></p>
+                        </div>
+                        
+                        <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:15px;margin-bottom:20px;">
+                            <div style="background:#f9fafb;padding:20px;border-radius:12px;text-align:center;border:2px solid ${color};">
+                                <div style="font-size:42px;font-weight:800;color:${color};">${score}</div>
+                                <div style="font-size:14px;color:#666;">Overall Score /100</div>
+                                <div style="font-size:24px;font-weight:700;color:${color};margin-top:5px;">Grade ${grade}</div>
+                            </div>
+                            <div style="background:#f9fafb;padding:20px;border-radius:12px;text-align:center;">
+                                <div style="font-size:42px;font-weight:800;color:#667eea;">${data.summary?.scores?.seo || data.scores?.seo || 0}</div>
+                                <div style="font-size:14px;color:#666;">Technical SEO</div>
+                            </div>
+                            <div style="background:#f9fafb;padding:20px;border-radius:12px;text-align:center;">
+                                <div style="font-size:42px;font-weight:800;color:#764ba2;">${data.summary?.scores?.content || data.scores?.content || 0}</div>
+                                <div style="font-size:14px;color:#666;">Content Score</div>
+                            </div>
+                        </div>
+                        
+                        ${improvements ? `
+                        <div style="background:linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);padding:20px;border-radius:12px;margin-bottom:20px;border-left:5px solid #10b981;">
+                            <h4 style="color:#065f46;margin:0 0 15px 0;">⚡ Auto-Optimization Applied</h4>
+                            <div style="display:flex;align-items:center;gap:20px;margin-bottom:15px;">
+                                <div style="text-align:center;">
+                                    <div style="font-size:14px;color:#6b7280;">Before</div>
+                                    <div style="font-size:32px;font-weight:800;color:#ef4444;">${improvements.originalScore || improvements.original || 0}</div>
+                                </div>
+                                <div style="font-size:24px;">→</div>
+                                <div style="text-align:center;">
+                                    <div style="font-size:14px;color:#6b7280;">After</div>
+                                    <div style="font-size:32px;font-weight:800;color:#10b981;">${improvements.newScore || improvements.new || 0}</div>
+                                </div>
+                                <div style="text-align:center;">
+                                    <div style="font-size:14px;color:#6b7280;">Improvement</div>
+                                    <div style="font-size:32px;font-weight:800;color:#667eea;">+${improvements.scoreImprovement || improvements.improvement || 0}</div>
+                                </div>
+                            </div>
+                            <div style="background:white;padding:15px;border-radius:8px;">
+                                <h5 style="margin:0 0 10px 0;color:#374151;">✅ Changes Made (${improvements.changes?.length || 0}):</h5>
+                                <ul style="margin:0;padding-left:20px;font-size:13px;color:#4b5563;">
+                                    ${(improvements.changes || []).slice(0, 8).map(c => `<li style="margin-bottom:5px;">${c}</li>`).join('')}
+                                    ${(improvements.changes || []).length > 8 ? `<li style="color:#667eea;font-weight:600;">...and ${improvements.changes.length - 8} more</li>` : ''}
+                                </ul>
+                            </div>
+                        </div>
+                        ` : ''}
+                        
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px;">
+                            <div style="background:#fef2f2;padding:15px;border-radius:10px;border-left:4px solid #ef4444;">
+                                <h4 style="color:#991b1b;margin:0 0 10px 0;">❌ Issues Found</h4>
+                                <ul style="margin:0;padding-left:18px;font-size:13px;color:#7f1d1d;">
+                                    ${(data.summary?.issues || data.issues || []).slice(0, 5).map(i => `<li style="margin-bottom:4px;">${i}</li>`).join('') || '<li style="color:#10b981;">✓ No critical issues found</li>'}
+                                </ul>
+                            </div>
+                            <div style="background:#f0fdf4;padding:15px;border-radius:10px;border-left:4px solid #10b981;">
+                                <h4 style="color:#166534;margin:0 0 10px 0;">✓ What's Working</h4>
+                                <ul style="margin:0;padding-left:18px;font-size:13px;color:#166534;">
+                                    ${(data.summary?.strengths || data.strengths || []).slice(0, 5).map(s => `<li style="margin-bottom:4px;">${s}</li>`).join('') || '<li>Analysis complete</li>'}
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        ${data.files ? `
+                        <div style="background:#eff6ff;padding:15px;border-radius:10px;margin-bottom:20px;">
+                            <h4 style="color:#1e40af;margin:0 0 15px 0;">📁 Generated Files</h4>
+                            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                                <a href="/website/download?file=${encodeURIComponent(data.files.original || data.files.index_original)}" 
+                                   style="background:white;color:#374151;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:13px;border:1px solid #e5e7eb;box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+                                    📄 Original HTML
+                                </a>
+                                <a href="/website/download?file=${encodeURIComponent(data.files.improved || data.files.index)}" 
+                                   style="background:linear-gradient(135deg, #10b981 0%, #059669 100%);color:white;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 2px 4px rgba(16,185,129,0.3);">
+                                    ⭐ Optimized (USE THIS)
+                                </a>
+                                <a href="/website/download?file=${encodeURIComponent(data.files.report || data.report)}" 
+                                   style="background:white;color:#374151;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:13px;border:1px solid #e5e7eb;box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+                                    📊 Full Report (MD)
+                                </a>
+                            </div>
+                        </div>
+                        ` : ''}
+                        
+                        <div style="background:linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);padding:20px;border-radius:12px;border-left:5px solid #f59e0b;">
+                            <h4 style="color:#92400e;margin:0 0 10px 0;">🎯 What To Do Next</h4>
+                            <ol style="margin:0;padding-left:20px;color:#78350f;font-size:14px;line-height:1.8;">
+                                <li><strong>Download the Optimized file</strong> (green button above) - it's ready to deploy</li>
+                                <li><strong>Review the changes</strong> in the Full Report to understand what was fixed</li>
+                                <li><strong>Deploy the optimized HTML</strong> to replace your current homepage</li>
+                                <li><strong>Re-run this analysis</strong> in a few days to see ranking improvements</li>
+                            </ol>
+                        </div>
+                    `;
+                    
+                    resultBox.innerHTML = html;
+                    resultBox.className = 'result-box active success';
+                }
+            } catch (e) {
+                resultBox.innerHTML = `<div style="color:#ef4444;">Error: ${e.message}</div>`;
+                resultBox.className = 'result-box active error';
+            }
+            
+            resetBtn(btn, '🔍 Analyze SEO');
+        }
+
+        // COMPLIANCE
+        async function complianceNow() {
+            const url = document.getElementById('compliance-url').value;
+            if (!url) return alert('Enter URL!');
+            
+            const btn = event.target;
+            showLoading(btn, 'Checking...');
+            
+            const resultBox = document.getElementById('compliance-result');
+            resultBox.className = 'result-box active';
+            resultBox.innerHTML = 'Checking...';
+            
+            try {
+                const res = await fetch('/api/website-compliance', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({url})
+                });
+                const data = await res.json();
+                
+                if (data.error) {
+                    resultBox.innerHTML = `<div style="color:#ef4444;">${data.error}</div>`;
+                    resultBox.className = 'result-box active error';
+                } else {
+                    const color = data.riskLevel === 'LOW' ? '#10b981' : data.riskLevel === 'MEDIUM' ? '#f59e0b' : '#ef4444';
+                    resultBox.innerHTML = `
+                        <div style="text-align:center;margin-bottom:20px;">
+                            <div style="font-size:36px;font-weight:800;color:${color};">Risk: ${data.riskLevel}</div>
+                        </div>
+                        <div style="background:#f9fafb;padding:15px;border-radius:10px;">
+                            <p><strong>Impressum:</strong> ${data.compliance.impressum ? '✅' : '❌'}</p>
+                            <p><strong>Privacy Policy:</strong> ${data.compliance.privacyPolicy ? '✅' : '❌'}</p>
+                            <p><strong>Cookie Banner:</strong> ${data.compliance.cookieBanner ? '✅' : '❌'}</p>
+                        </div>
+                    `;
+                    resultBox.className = 'result-box active success';
+                }
+            } catch (e) {
+                resultBox.innerHTML = `<div style="color:#ef4444;">Error: ${e.message}</div>`;
+                resultBox.className = 'result-box active error';
+            }
+            
+            resetBtn(btn, '⚖️ Check Compliance');
+        }
+    </script>
+</body>
+</html>

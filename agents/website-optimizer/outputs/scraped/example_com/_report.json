@@ -1,0 +1,19 @@
+{
+  "url": "https://example.com",
+  "scraped_at": "2026-03-10T04:25:04.186Z",
+  "fetch_method": "nodejs",
+  "output_dir": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/example_com",
+  "summary": {
+    "title": "Example Domain",
+    "description": "MISSING",
+    "word_count": 20,
+    "seo_score": 50,
+    "compliance_score": 15,
+    "overall_rating": "POOR"
+  },
+  "files": {
+    "html": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/example_com/index.html",
+    "analysis": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/example_com/_analysis.json",
+    "compliance": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/example_com/_compliance.json"
+  }
+}

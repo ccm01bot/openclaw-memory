@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-03-10T09:05:00-07:00",
+  "timestamp_unix": 1773158700,
+  "session_key": "agent:main:cron:4b4261ca-fb3e-4538-b85e-a56cccbeb10a",
+  "session_type": "cron",
+  "job_name": "Session Auto-Save Every 5 Minutes",
+  "job_id": "4b4261ca-fb3e-4538-b85e-a56cccbeb10a",
+  "system_status": {
+    "openclaw_version": "2026.2.9 (33c75cb)",
+    "model": "moonshot/kimi-k2.5",
+    "context": "0/256k (0%)",
+    "compactions": 0,
+    "runtime": "direct",
+    "thinking": "off",
+    "elevated": true,
+    "timezone": "America/Los_Angeles"
+  },
+  "active_tasks": [
+    {
+      "task": "Session Auto-Save",
+      "status": "in_progress",
+      "triggered_by": "cron",
+      "priority": "routine"
+    }
+  ],
+  "recent_conversations": [
+    {
+      "role": "user",
+      "timestamp": 1773158700349,
+      "preview": "[cron:4b4261ca-fb3e-4538-b85e-a56cccbeb10a Session Auto-Save Every 5 Minutes] Save current session state to memory..."
+    },
+    {
+      "role": "assistant",
+      "timestamp": 1773158700349,
+      "preview": "I'll execute the session auto-save now. Let me save the current session state and clean up old backups."
+    },
+    {
+      "role": "assistant",
+      "timestamp": 1773158704327,
+      "preview": "Retrieving session history for backup..."
+    }
+  ],
+  "message_count": 3,
+  "bytes_used": 2013,
+  "backup_type": "auto-save",
+  "retention_hours": 24
+}

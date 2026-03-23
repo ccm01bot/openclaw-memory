@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCM Carbon Capture Materials | Transforming CO₂ into Value</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+        }
+
+        /* Navigation */
+        nav {
+            background: #0d1b2a;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #06ffa5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #06ffa5;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b3a4b 50%, #0d1b2a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 60px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(6,255,165,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(6,255,165,0.15);
+            color: #06ffa5;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(6,255,165,0.3);
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 span {
+            color: #06ffa5;
+        }
+
+        .hero p {
+            font-size: 22px;
+            opacity: 0.85;
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background: #06ffa5;
+            color: #0d1b2a;
+            padding: 18px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(6,255,165,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #06ffa5;
+            color: #06ffa5;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: #06ffa5;
+            padding: 40px 60px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: #0d1b2a;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #0d1b2a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 60px;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: #06ffa5;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #0d1b2a;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: #666;
+        }
+
+        /* Technology Section */
+        .technology {
+            background: #f8f9fa;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tech-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .tech-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #06ffa5 0%, #00d4aa 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .tech-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #0d1b2a;
+        }
+
+        .tech-card p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .tech-specs {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .tech-specs strong {
+            color: #0d1b2a;
+        }
+
+        /* Process Section */
+        .process {
+            background: #0d1b2a;
+            color: white;
+        }
+
+        .process h2 {
+            color: white;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .process-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30px;
+            color: #06ffa5;
+            opacity: 0.5;
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: rgba(6,255,165,0.1);
+            border: 2px solid #06ffa5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: #06ffa5;
+            margin: 0 auto 25px;
+        }
+
+        .process-step h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .process-step p {
+            opacity: 0.7;
+            font-size: 15px;
+        }
+
+        /* Applications */
+        .applications {
+            background: white;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .app-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+            padding: 50px;
+            border-radius: 20px;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+
+        .app-card:hover {
+            border-color: #06ffa5;
+            transform: translateY(-5px);
+        }
+
+        .app-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #0d1b2a;
+        }
+
+        .app-card ul {
+            list-style: none;
+        }
+
+        .app-card li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+        }
+
+        .app-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #06ffa5;
+            font-weight: 700;
+        }
+
+        /* Compliance */
+        .compliance {
+            background: #f8f9fa;
+        }
+
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .compliance-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .compliance-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .compliance-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #0d1b2a;
+        }
+
+        .compliance-card p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b3a4b 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 60px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 22px;
+            opacity: 0.85;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a1628;
+            color: white;
+            padding: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            opacity: 0.6;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: #06ffa5;
+        }
+
+        .footer-column a {
+            display: block;
+            color: white;
+            opacity: 0.6;
+            text-decoration: none;
+            padding: 8px 0;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        .footer-column a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.5;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tech-grid, .compliance-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process-step::after {
+                display: none;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 30px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                padding: 100px 30px 60px;
+            }
+            .hero h1 {
+                font-size: 40px;
+            }
+            .stats-bar {
+                grid-template-columns: 1fr;
+                padding: 40px 30px;
+            }
+            section {
+                padding: 60px 30px;
+            }
+            h2 {
+                font-size: 32px;
+            }
+            .tech-grid, .process-grid, .compliance-grid, .app-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">CCM<span>.</span></div>
+        <div class="nav-links">
+            <a href="#technology">Technology</a>
+            <a href="#process">Process</a>
+            <a href="#applications">Applications</a>
+            <a href="#compliance">Compliance</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">EU Green Deal Partner</div>
+            <h1>Transforming <span>CO₂</span> into Value</h1>
+            <p>We capture industrial carbon emissions and convert them into high-performance, carbon-negative construction materials. Turning compliance costs into revenue streams.</p>
+            <div class="hero-buttons">
+                <a href="#technology" class="btn-primary">Explore Technology</a>
+                <a href="#contact" class="btn-secondary">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-number">0.8-1.2</span>
+            <span class="stat-label">Tonnes CO₂ Captured Per Tonne Product</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">85-92%</span>
+            <span class="stat-label">Capture Efficiency</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">-0.7</span>
+            <span class="stat-label">Net Carbon Negative tCO₂e Per Tonne</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">30-50%</span>
+            <span class="stat-label">Cement Replacement Rate</span>
+        </div>
+    </div>
+
+    <!-- Technology Section -->
+    <section class="technology" id="technology">
+        <div class="section-header">
+            <div class="section-tag">Core Technology</div>
+            <h2>Three Pillars of Carbon Capture</h2>
+            <p class="section-subtitle">Our integrated approach combines aqueous mineralization, circular materials, and biochar production to maximize carbon utilization.</p>
+        </div>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon">⚗️</div>
+                <h3>AMR Technology</h3>
+                <p>Aqueous Mineralization Reactors capture CO₂ directly from industrial flue gas streams using accelerated mineral carbonation processes.</p>
+                <div class="tech-specs">
+                    <strong>Capture Rate:</strong> 0.8-1.2 tCO₂/tonne product<br>
+                    <strong>Efficiency:</strong> 85-92%<br>
+                    <strong>Energy:</strong> 0.8-1.2 MWh/tonne CO₂
+                </div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🧱</div>
+                <h3>SCM Production</h3>
+                <p>Supplementary Cementitious Materials made from carbonated aggregates provide high-performance concrete additives that permanently sequester CO₂.</p>
+                <div class="tech-specs">
+                    <strong>Carbon Negative:</strong> -0.6 to -0.7 tCO₂e/tonne<br>
+                    <strong>Cement Replacement:</strong> 30-50%<br>
+                    <strong>Certification:</strong> TÜV Verified
+                </div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🌱</div>
+                <h3>Biochar Systems</h3>
+                <p>Pyrolysis of sewage and biogas sludge creates carbon-rich soil amendments while generating renewable energy from organic waste streams.</p>
+                <div class="tech-specs">
+                    <strong>Carbon Content:</strong> >80%<br>
+                    <strong>Soil Application:</strong> 5-20 tonnes/hectare<br>
+                    <strong>Retention:</strong> 100+ years
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <div class="section-header">
+            <div class="section-tag">How It Works</div>
+            <h2>From Emissions to Materials</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.7);">Our closed-loop system transforms waste streams into valuable construction products.</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3>Capture</h3>
+                <p>CO₂ captured from flue gas using AMR technology with 85-92% efficiency</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3>Mineralize</h3>
+                <p>CO₂ bound into stable carbonate minerals through accelerated carbonation</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3>Process</h3>
+                <p>Carbonated materials processed into SCM for concrete applications</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h3>Apply</h3>
+                <p>Carbon-negative construction materials used in building projects</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section class="applications" id="applications">
+        <div class="section-header">
+            <div class="section-tag">Industry Solutions</div>
+            <h2>Applications Across Industries</h2>
+        </div>
+        <div class="app-grid">
+            <div class="app-card">
+                <h3>🏭 Steel & Cement</h3>
+                <ul>
+                    <li>Flue gas CO₂ capture from blast furnaces</li>
+                    <li>Carbon-negative cement replacement</li>
+                    <li>CBAM compliance solutions</li>
+                    <li>ETS cost reduction</li>
+                </ul>
+            </div>
+            <div class="app-card">
+                <h3>🏢 Waste Management</h3>
+                <ul>
+                    <li>Sewage sludge to biochar conversion</li>
+                    <li>Biogas plant CO₂ utilization</li>
+                    <li>Zero-waste facility integration</li>
+                    <li>Circular economy certification</li>
+                </ul>
+            </div>
+            <div class="app-card">
+                <h3>🌍 Construction</h3>
+                <ul>
+                    <li>Low-carbon concrete production</li>
+                    <li>Green building certification support</li>
+                    <li>Carbon-negative aggregates</li>
+                    <li>Performance-matched materials</li>
+                </ul>
+            </div>
+            <div class="app-card">
+                <h3>📊 Compliance</h3>
+                <ul>
+                    <li>EU ETS reporting support</li>
+                    <li>CBAM-ready documentation</li>
+                    <li>CSRD Scope 1 reductions</li>
+                    <li>Taxonomy alignment (CCM.3.4)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliance Section -->
+    <section class="compliance" id="compliance">
+        <div class="section-header">
+            <div class="section-tag">Regulatory Ready</div>
+            <h2>EU Regulatory Compliance</h2>
+            <p class="section-subtitle">Fully aligned with European climate regulations and certification frameworks.</p>
+        </div>
+        <div class="compliance-grid">
+            <div class="compliance-card">
+                <div class="compliance-icon">📜</div>
+                <h3>EU ETS</h3>
+                <p>ETS price: €80-100+/tonne. Free allowances phasing out. Our solutions reduce compliance costs.</p>
+            </div>
+            <div class="compliance-card">
+                <div class="compliance-icon">🌐</div>
+                <h3>CBAM</h3>
+                <p>2026 implementation for cement, steel, aluminum. CBAM-ready documentation and LCA data.</p>
+            </div>
+            <div class="compliance-card">
+                <div class="compliance-icon">✅</div>
+                <h3>EU Taxonomy</h3>
+                <p>Qualifies for CCM.3.4 (climate mitigation). Verified Scope 1 reductions, audit-ready.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <h2>Ready to Decarbonize?</h2>
+        <p>Join leading industrial companies turning carbon compliance into competitive advantage. Let's discuss your specific requirements.</p>
+        <a href="mailto:contact@ccm-technology.com" class="btn-primary">Start the Conversation</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">CCM<span>.</span></div>
+                <p>Carbon Capture Materials GmbH<br>
+                Transforming industrial CO₂ and waste streams into high-performance, carbon-negative construction materials.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Technology</h4>
+                <a href="#">AMR Systems</a>
+                <a href="#">SCM Products</a>
+                <a href="#">Biochar</a>
+                <a href="#">Process</a>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Case Studies</a>
+                <a href="#">Careers</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <a href="#">LCA Documentation</a>
+                <a href="#">Certifications</a>
+                <a href="#">Press Kit</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 CCM Carbon Capture Materials GmbH. All rights reserved. | EU Green Deal Partner | TÜV Certified
+        </div>
+    </footer>
+</body>
+</html>

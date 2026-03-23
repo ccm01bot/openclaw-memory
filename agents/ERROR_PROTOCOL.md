@@ -1,0 +1,1 @@
+/Users/franzccm/.openclaw/agents/main/ERROR_PROTOCOL.md

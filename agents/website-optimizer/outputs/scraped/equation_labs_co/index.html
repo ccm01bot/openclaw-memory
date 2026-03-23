@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <link href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699e57b5a2b7a61f50254f73/aa05a25ea_Equationlabs_Finallogo_square_black.jpg" rel="icon" type="image/svg+xml"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <link href="https://equation-labs.co/manifest.json" rel="manifest"/>
+  <title>
+   Equation Labs
+  </title>
+  <script crossorigin="" src="/assets/index-DjRCpIdu.js" type="module">
+  </script>
+  <link crossorigin="" href="/assets/index-CJm3TW7q.css" rel="stylesheet"/>
+  <script type="module">
+   if (window.self === window.top) {
+  let lastPath = "";
+  function getPageNameFromPath(path) {
+    const segments = path.split("/").filter(Boolean);
+    return segments[0] || null;
+  }
+  function trackPageView() {
+    const path = window.location.pathname;
+    if (path === lastPath) return;
+    lastPath = path;
+    const pageName = getPageNameFromPath(path) || "home";
+    const appId = "699e57b5a2b7a61f50254f73";
+    if (!appId) return;
+    fetch(`/app-logs/${appId}/log-user-in-app/${pageName}`, {
+      method: "POST",
+    }).catch(() => {});
+  }
+  const originalPushState = history.pushState.bind(history);
+  history.pushState = function (...args) {
+    originalPushState(...args);
+    trackPageView();
+  };
+  const originalReplaceState = history.replaceState.bind(history);
+  history.replaceState = function (...args) {
+    originalReplaceState(...args);
+    trackPageView();
+  };
+  window.addEventListener("popstate", trackPageView);
+  trackPageView();
+}
+  </script>
+  <meta content="Equation Labs" property="og:title"/>
+  <meta content="Transforming waste into clean, carbon-negative energy with modular gasification technology for decentralized, sustainable solutions." property="og:description"/>
+  <meta content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/699e57b5a2b7a61f50254f73/aa05a25ea_Equationlabs_Finallogo_square_black.jpg?width=1200&amp;height=630&amp;resize=contain" property="og:image"/>
+  <meta content="https://equation-labs.co" property="og:url"/>
+  <meta content="website" property="og:type"/>
+  <meta content="Equation Labs" property="og:site_name"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Equation Labs" name="twitter:title"/>
+  <meta content="Transforming waste into clean, carbon-negative energy with modular gasification technology for decentralized, sustainable solutions." name="twitter:description"/>
+  <meta content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/699e57b5a2b7a61f50254f73/aa05a25ea_Equationlabs_Finallogo_square_black.jpg?width=1200&amp;height=630&amp;resize=contain" name="twitter:image"/>
+  <meta content="https://equation-labs.co" name="twitter:url"/>
+  <meta content="Transforming waste into clean, carbon-negative energy with modular gasification technology for decentralized, sustainable solutions." name="description"/>
+  <meta content="yes" name="mobile-web-app-capable"/>
+  <meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="Equation Labs" name="apple-mobile-web-app-title"/>
+  <link href="https://equation-labs.co" rel="canonical"/>
+ </head>
+ <body>
+  <div id="root">
+  </div>
+ </body>
+</html>

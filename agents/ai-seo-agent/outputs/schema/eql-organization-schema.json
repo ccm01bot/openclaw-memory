@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "EQL (Equation Labs)",
+  "alternateName": "EQL",
+  "url": "https://equation-labs.co",
+  "logo": "https://equation-labs.co/logo.png",
+  "description": "Advanced waste gasification technology for clean energy",
+  "foundingDate": "2020",
+  "founder": {
+    "@type": "Person",
+    "name": "Julien Uhlig",
+    "jobTitle": "CEO",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "EX Venture Inc."
+    }
+  },
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "EX Venture Inc.",
+    "url": "https://www.exventure.co"
+  },
+  "sameAs": [
+    "https://linkedin.com/company/eql-(equation-labs)",
+    "https://twitter.com/eql(equationlabs)"
+  ],
+  "keywords": [
+    "waste gasification",
+    "plasma gasification",
+    "waste to energy",
+    "clean energy"
+  ]
+}

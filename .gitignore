@@ -1,47 +1,26 @@
-# .gitignore - Marcus Pattern
-# CRM database and runtime state - NOT backed up
-~/.openclaw/memory-data/
-memory-data/
-*.db
-*.sqlite
-*.sqlite3
+# Credentials - NEVER sync
+credentials/
+*.env
+*.key
+*.pem
 
-# Session transcripts
-sessions/*.jsonl
-agents/*/sessions/*.jsonl
+# Large/binary files
+*.pdf
+*.png
+*.jpg
+*.mp3
+*.mp4
 
-# Runtime state
-*.pid
-*.lock
-runtime/
-state/
-
-# Logs (may contain sensitive data)
+# Temporary files
+*.tmp
 *.log
-logs/
-
-# Node modules
+*.bak
 node_modules/
 
-# Credentials (NEVER commit)
-*.env
-credentials/
-config/*.json
+# Session files (too large, too many)
+sessions/*.jsonl
+sessions/*.deleted.*
 
-# Large generated files
-outputs/*.mp3
-outputs/*.mp4
-outputs/*.wav
-*.pdf
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-memory/sessions/
-memory/sessions/
+# Cache
+rss-cache/
+content-generated/

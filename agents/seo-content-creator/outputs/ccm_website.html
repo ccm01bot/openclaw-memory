@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is CCM? Complete Guide to Card/Column Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.7;
+            color: #1a1a2e;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 60px;
+            background: #f8f9fa;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+        }
+
+        .feature-box h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #1a1a2e;
+        }
+
+        .feature-box p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* Content */
+        .content {
+            padding: 60px;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 50px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #1a1a2e;
+            margin: 50px 0 25px;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 24px;
+            color: #764ba2;
+            margin: 35px 0 15px;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 17px;
+            color: #444;
+        }
+
+        .highlight-box {
+            background: #f0f4ff;
+            border-left: 5px solid #667eea;
+            padding: 25px 30px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .check {
+            color: #10b981;
+            font-size: 20px;
+        }
+
+        .cross {
+            color: #ef4444;
+            font-size: 20px;
+        }
+
+        /* Use Cases */
+        .use-cases {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .use-case-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .use-case-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .use-case-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .use-case-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #1a1a2e;
+        }
+
+        /* Steps */
+        .steps {
+            counter-reset: step;
+            margin: 30px 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            margin-right: 25px;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #1a1a2e;
+        }
+
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 25px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            font-size: 18px;
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 60px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #764ba2;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 30px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 40px 60px;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 50px 30px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .feature-grid,
+            .use-cases {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+            .content {
+                padding: 30px;
+            }
+            .comparison-table {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <article class="article-card">
+            <!-- Hero Section -->
+            <header class="hero">
+                <div class="hero-badge">Complete Guide</div>
+                <h1>What is CCM?</h1>
+                <p class="hero-subtitle">The Complete Guide to Card/Column Management for AI Memory</p>
+            </header>
+
+            <!-- Feature Grid -->
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Persistent Memory</h3>
+                    <p>Never lose context again. Every conversation is saved and searchable.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">📊</div>
+                    <h3>Visual Organization</h3>
+                    <p>Kanban-style boards that make your AI workflows crystal clear.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Smart Search</h3>
+                    <p>Find anything instantly with semantic search that understands meaning.</p>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="content">
+                <div class="intro-box">
+                    Every AI conversation starts the same way. You explain your project. You share background. You build context together. And then the session ends and poof. It is all gone. The next time you chat? You start from zero. Again.
+                </div>
+
+                <p>This is not a glitch. It is how most AI systems work. But it is a serious problem if you are trying to build something complex over time. Track decisions and reasoning. Maintain continuity across sessions. Or collaborate with your AI on long-term projects.</p>
+
+                <h2>What is CCM?</h2>
+
+                <p>CCM stands for Card/Column Management. It is a Kanban-inspired system that transforms how you interact with AI. Instead of conversations that vanish into the ether, you get persistent memory. Visual organization. Searchable history. Everything you need to turn AI from a chatbot into a true collaborator.</p>
+
+                <div class="highlight-box">
+                    <strong>Think of CCM like Trello, but purpose-built for AI interactions.</strong> Cards represent individual messages, tasks, or insights. Columns organize everything by status. Tags categorize by topic or priority. And search means you can find anything instantly.
+                </div>
+
+                <p>The core philosophy is simple. Traditional AI chats are linear. You talk, the AI responds, and you scroll up to find old information. CCM makes your AI interactions spatial. You see everything at a glance, organized by meaning and status.</p>
+
+                <p><strong>CCM answers three essential questions:</strong> What did we discuss? What are we working on? And where did we leave off?</p>
+
+                <h2>How CCM Works</h2>
+
+                <h3>The Kanban Board Layout</h3>
+                <p>When you open your CCM dashboard, you see three distinct areas. The left sidebar gives you navigation between different views. The main area shows your Kanban board with three columns. And the right panel displays real-time stats and recent activity.</p>
+
+                <p>The three columns are simple but powerful. To Do holds ideas and planned work. In Progress shows what you are actively working on. Done displays completed items and reference material. Cards flow from left to right as work progresses.</p>
+
+                <h3>The Data Flow</h3>
+                <p>Every conversation turn gets processed automatically. When you send a message, it gets logged with a timestamp and context. The system extracts topics and identifies keywords. Important information gets stored as facts for easy recall. Action items become tasks on your board. And everything gets indexed so it is searchable later.</p>
+
+                <h3>Key Features</h3>
+                <p>Semantic search means you can find conversations by meaning, not just exact keywords. Type "that thing about the API" and CCM finds it. The topic cloud gives you a visual representation of what you have discussed most. You spot patterns at a glance. Progress tracking shows completion rates, message volume, and system health over time.</p>
+
+                <h2>CCM vs Traditional Approaches</h2>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Regular AI Chat</th>
+                            <th>CCM</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Memory</strong></td>
+                            <td><span class="cross">✗</span> Session-only</td>
+                            <td><span class="check">✓</span> Persistent</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Organization</strong></td>
+                            <td><span class="cross">✗</span> Linear scroll</td>
+                            <td><span class="check">✓</span> Kanban board</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Search</strong></td>
+                            <td><span class="cross">✗</span> Limited</td>
+                            <td><span class="check">✓</span> Semantic</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Task Tracking</strong></td>
+                            <td><span class="cross">✗</span> None</td>
+                            <td><span class="check">✓</span> Built-in</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Analytics</strong></td>
+                            <td><span class="cross">✗</span> None</td>
+                            <td><span class="check">✓</span> Full metrics</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="highlight-box">
+                    <strong>The bottom line:</strong> Regular AI chats work for quick questions. CCM is for serious work.
+                </div>
+
+                <h2>Use Cases</h2>
+
+                <div class="use-cases">
+                    <div class="use-case-card">
+                        <div class="use-case-icon">✍️</div>
+                        <h4>Content Creators</h4>
+                        <p>Track article ideas, outlines, drafts, and published pieces. Store research snippets and citations. Manage your content calendar.</p>
+                    </div>
+                    <div class="use-case-card">
+                        <div class="use-case-icon">💻</div>
+                        <h4>Developers</h4>
+                        <p>Log bugs and track to resolution. Store code snippets and solutions. Track feature requests and maintain decision logs.</p>
+                    </div>
+                    <div class="use-case-card">
+                        <div class="use-case-icon">📋</div>
+                        <h4>Business Teams</h4>
+                        <p>Meeting notes with action items. Project timelines and milestones. Decision logs with reasoning documented.</p>
+                    </div>
+                    <div class="use-case-card">
+                        <div class="use-case-icon">🔬</div>
+                        <h4>Researchers</h4>
+                        <p>Literature review organization. Hypothesis tracking. Experiment results logging.</p>
+                    </div>
+                </div>
+
+                <h2>Getting Started with CCM</h2>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Set Up Your Dashboard</h4>
+                            <p>Access your CCM dashboard at your local instance. The default view shows recent conversations, active tasks, your topic cloud, and system metrics.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Start Logging</h4>
+                            <p>Every message you send gets automatically logged. The system extracts topics and keywords. It identifies potential facts worth remembering.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Organize Tasks</h4>
+                            <p>Drag cards between columns as work progresses. Move items from To Do to In Progress when you start them. Slide them to Done when you finish.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Search and Recall</h4>
+                            <p>Use semantic search to find anything. Search for "that API discussion from Tuesday." Look up "password requirements we decided." CCM brings it back instantly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Base44 Integration</h2>
+
+                <p>CCM is designed for seamless integration with platforms like Base44. You can log messages through a simple API call. Fetch dashboard data for display in your own interface. Search conversations programmatically. Create and manage tasks. And embed the CCM dashboard directly into your Base44 workspace.</p>
+
+                <div class="highlight-box">
+                    <strong>The API is straightforward.</strong> Send a POST request to log a message. Make a GET request to retrieve dashboard data. POST to the search endpoint to find specific conversations. And POST to the tasks endpoint to create new action items.
+                </div>
+
+                <h2>Best Practices</h2>
+
+                <p><strong>Keep tasks actionable.</strong> Instead of "fix the thing," write "update API timeout from 30 seconds to 60 seconds in config.json."</p>
+
+                <p><strong>Use tags consistently.</strong> Apply "urgent" for time-sensitive items. Use "research" for background information. Tag "code" for snippets and solutions. Mark "decision" for important choices made.</p>
+
+                <p><strong>Review regularly.</strong> Set a weekly reminder to archive completed tasks, update outdated facts, and review blocked items.</p>
+
+                <p><strong>Export backups.</strong> Periodically export your CCM data to keep it safe.</p>
+
+                <h2>Frequently Asked Questions</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">Is CCM only for OpenClaw?</div>
+                    <p>The reference implementation uses OpenClaw, but the concept works with any AI system.</p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How much storage does CCM use?</div>
+                    <p>Text is tiny. Even heavy users rarely exceed 100 megabytes per year.</p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Can I delete specific messages?</div>
+                    <p>Yes. Full create, read, update, and delete operations are available.</p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Is my data secure?</div>
+                    <p>CCM stores data locally by default. You are in complete control.</p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How do I get started?</div>
+                    <p>Check the Quick Start guide in the documentation.</p>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h2>Ready to Upgrade Your AI Workflow?</h2>
+                <p style="font-size: 20px; opacity: 0.95;">CCM transforms AI from a chatbot into a true collaborator. With persistent memory, visual organization, and powerful search, you stop managing conversations and start building on them.</p>
+                <a href="#" class="cta-button">Get Started with CCM</a>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>CCM - AI Memory, Organized</p>
+                <p style="opacity: 0.7; margin-top: 10px;">Built for serious AI users</p>
+            </footer>
+        </article>
+    </div>
+</body>
+</html>

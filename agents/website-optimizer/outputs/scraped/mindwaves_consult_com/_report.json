@@ -1,0 +1,18 @@
+{
+  "url": "https://mindwaves-consult.com",
+  "scraped_at": "2026-03-09T14:17:11.506Z",
+  "output_dir": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/mindwaves_consult_com",
+  "summary": {
+    "title": "Mindwaves",
+    "description": "Mindwaves Consulting connects businesses with elite software and marketing talent, streamlining the process of finding and integrating expert developers and marketers for technological innovation and competitive advantage.",
+    "word_count": 3,
+    "seo_score": 35,
+    "compliance_score": 15,
+    "overall_rating": "POOR"
+  },
+  "files": {
+    "html": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/mindwaves_consult_com/index.html",
+    "analysis": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/mindwaves_consult_com/_analysis.json",
+    "compliance": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/mindwaves_consult_com/_compliance.json"
+  }
+}

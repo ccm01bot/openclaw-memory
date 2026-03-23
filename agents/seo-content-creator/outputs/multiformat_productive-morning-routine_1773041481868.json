@@ -1,0 +1,328 @@
+{
+  "idea": "morning routine for productivity",
+  "keyword": "productive morning routine",
+  "slug": "productive-morning-routine",
+  "generated_at": "2026-03-09T07:31:21.868Z",
+  "formats": {
+    "blog_post": {
+      "title": "Productive morning routine: The Complete 2026 Guide",
+      "word_count": 2000,
+      "reading_time": "10 minutes",
+      "meta_description": "Discover everything about productive morning routine. Learn proven strategies, expert tips, and actionable advice. Complete guide updated for 2026.",
+      "structure": [
+        "H1: Main title with keyword",
+        "Introduction: Hook + problem + promise",
+        "H2: What is [keyword]?",
+        "H2: Why [keyword] matters",
+        "H2: Step-by-step guide",
+        "H3: Step 1",
+        "H3: Step 2",
+        "H3: Step 3",
+        "H2: Common mistakes",
+        "H2: Pro tips",
+        "H2: FAQ",
+        "Conclusion: CTA"
+      ],
+      "key_points": [
+        "Definition and benefits of productive morning routine",
+        "Step-by-step implementation guide",
+        "Common pitfalls and how to avoid them",
+        "Expert strategies for success",
+        "Resources and tools recommendations"
+      ]
+    },
+    "social_media": {
+      "twitter": [
+        {
+          "type": "hook",
+          "text": "Struggling with productive morning routine? Here's what nobody tells you 🧵👇"
+        },
+        {
+          "type": "tip",
+          "text": "Tip 1: Start small. productive morning routine doesn't require massive changes—just consistent ones."
+        },
+        {
+          "type": "tip",
+          "text": "Tip 2: Track your progress. Data shows what works for YOU."
+        },
+        {
+          "type": "cta",
+          "text": "Want the complete guide? Link in bio 🔗"
+        }
+      ],
+      "linkedin": {
+        "hook": "I spent 6 months studying productive morning routine. Here are 5 game-changing insights:",
+        "body": [
+          "1. Most people approach productive morning routine wrong from day one.",
+          "2. Consistency beats intensity—every single time.",
+          "3. The tools don't matter as much as the strategy.",
+          "4. Common mistakes cost you 3x more time.",
+          "5. Small tweaks create massive results."
+        ],
+        "cta": "What's your experience with productive morning routine? Share in the comments 👇",
+        "hashtags": [
+          "#productivemorningroutine",
+          "#Growth",
+          "#Strategy",
+          "#Productivity"
+        ]
+      },
+      "instagram": {
+        "caption": "✨ PRODUCTIVE MORNING ROUTINE GUIDE ✨\n\nSwipe for the 5-step framework →\n\nWhich step do you need help with? Comment below! 👇\n\n#productivemorningroutine #Tips #Guide #Learn",
+        "carousel_slides": 5
+      }
+    },
+    "email_newsletter": {
+      "subject_lines": [
+        "productive morning routine: The truth about getting started",
+        "Your productive morning routine questions answered",
+        "5 productive morning routine mistakes you're probably making",
+        "The complete productive morning routine playbook inside"
+      ],
+      "preview_text": "Discover proven strategies for productive morning routine success...",
+      "body_structure": {
+        "greeting": "Hey [First Name],",
+        "hook": "Quick question: Are you struggling with productive morning routine?",
+        "story": "[Personal story or relatable scenario about productive morning routine]",
+        "value": "[Key insight or actionable tip about productive morning routine]",
+        "cta": "Read the full guide →",
+        "ps": "P.S. Have a specific question about productive morning routine? Just reply to this email."
+      },
+      "send_time": "Tuesday 10 AM"
+    },
+    "video_script": {
+      "youtube": {
+        "title": "productive morning routine Tutorial: Complete Beginner's Guide (2026)",
+        "duration": "8-12 minutes",
+        "hook": "In the next 10 minutes, I'm going to show you exactly how to master productive morning routine.",
+        "sections": [
+          {
+            "time": "0:00-0:30",
+            "content": "Hook + what they will learn"
+          },
+          {
+            "time": "0:30-1:30",
+            "content": "Why this matters (pain point)"
+          },
+          {
+            "time": "1:30-5:00",
+            "content": "Step-by-step walkthrough"
+          },
+          {
+            "time": "5:00-7:00",
+            "content": "Common mistakes to avoid"
+          },
+          {
+            "time": "7:00-9:00",
+            "content": "Pro tips and advanced strategies"
+          },
+          {
+            "time": "9:00-10:00",
+            "content": "Recap + CTA (subscribe, download guide)"
+          }
+        ],
+        "b_roll_suggestions": [
+          "Screen recording of process",
+          "Before/after visuals",
+          "Tool demonstrations",
+          "Text overlays for key points"
+        ]
+      },
+      "tiktok": {
+        "hook": "POV: You finally figured out productive morning routine 😮",
+        "structure": [
+          "0-3 sec: Hook (visual + text)",
+          "3-15 sec: The mistake everyone makes",
+          "15-30 sec: The solution",
+          "30-45 sec: Proof/results",
+          "45-60 sec: CTA (follow for more)"
+        ],
+        "text_overlays": [
+          "The mistake...",
+          "The solution ✨",
+          "Results in 30 days 📈"
+        ]
+      }
+    },
+    "infographic": {
+      "title": "Productive morning routine: Visual Guide",
+      "dimensions": "1080x1920px (vertical)",
+      "sections": [
+        {
+          "title": "What is it?",
+          "icon": "❓",
+          "content": "Definition of productive morning routine"
+        },
+        {
+          "title": "Why it matters",
+          "icon": "📊",
+          "content": "3 key benefits with stats"
+        },
+        {
+          "title": "The Process",
+          "icon": "🔄",
+          "content": "5-step visual flowchart"
+        },
+        {
+          "title": "Do This",
+          "icon": "✅",
+          "content": "3 best practices"
+        },
+        {
+          "title": "Not That",
+          "icon": "❌",
+          "content": "3 common mistakes"
+        },
+        {
+          "title": "Tools",
+          "icon": "🛠️",
+          "content": "Recommended resources"
+        }
+      ],
+      "color_scheme": "Blue gradient (professional) or Vibrant (casual)",
+      "font_style": "Bold headers + Clean body text"
+    },
+    "podcast": {
+      "episode_title": "Mastering productive morning routine: Expert Strategies Revealed",
+      "duration": "25-35 minutes",
+      "intro": {
+        "hook": "Today we're diving deep into productive morning routine—and I promise you, even if you've heard it all before, you're going to learn something new.",
+        "guest_intro": "[Expert name], welcome to the show!",
+        "credibility": "[Why this guest is qualified to talk about productive morning routine]"
+      },
+      "segments": [
+        {
+          "time": "0-5 min",
+          "topic": "Introduction to guest and topic",
+          "questions": [
+            "How did you get started with productive morning routine?"
+          ]
+        },
+        {
+          "time": "5-12 min",
+          "topic": "Common misconceptions",
+          "questions": [
+            "What's the biggest myth about productive morning routine?"
+          ]
+        },
+        {
+          "time": "12-22 min",
+          "topic": "Step-by-step framework",
+          "questions": [
+            "Walk us through your process",
+            "What tools do you use?"
+          ]
+        },
+        {
+          "time": "22-28 min",
+          "topic": "Success stories & case studies",
+          "questions": [
+            "Can you share a transformation story?"
+          ]
+        },
+        {
+          "time": "28-32 min",
+          "topic": "Actionable advice",
+          "questions": [
+            "What's one thing listeners can do today?"
+          ]
+        },
+        {
+          "time": "32-35 min",
+          "topic": "Wrap up",
+          "questions": [
+            "Where can people find you?"
+          ]
+        }
+      ],
+      "outro": "Thanks for tuning in! Show notes and resources at [website]. Next week: [teaser]."
+    },
+    "lead_magnet": {
+      "type": "Checklist",
+      "title": "The Ultimate productive morning routine Checklist",
+      "subtitle": "Never miss a step again",
+      "pages": 2,
+      "sections": [
+        {
+          "title": "Preparation Phase",
+          "items": [
+            "☐ Define your productive morning routine goals",
+            "☐ Gather necessary tools/resources",
+            "☐ Set up tracking system",
+            "☐ Schedule dedicated time"
+          ]
+        },
+        {
+          "title": "Implementation Phase",
+          "items": [
+            "☐ Step 1: [Action item]",
+            "☐ Step 2: [Action item]",
+            "☐ Step 3: [Action item]",
+            "☐ Step 4: [Action item]"
+          ]
+        },
+        {
+          "title": "Optimization Phase",
+          "items": [
+            "☐ Review results",
+            "☐ Identify what worked",
+            "☐ Note improvements for next time",
+            "☐ Share learnings with team"
+          ]
+        },
+        {
+          "title": "Pro Tips",
+          "items": [
+            "💡 Tip 1: [Expert insight]",
+            "💡 Tip 2: [Time-saving hack]",
+            "💡 Tip 3: [Common pitfall to avoid]"
+          ]
+        }
+      ],
+      "cta": "Want the detailed guide? Download the full PDF →"
+    },
+    "webinar": {
+      "title": "Productive morning routine Masterclass: From Beginner to Pro",
+      "duration": "45-60 minutes",
+      "slides": 25,
+      "agenda": [
+        {
+          "time": "0-5 min",
+          "title": "Introduction & Housekeeping",
+          "slides": 3
+        },
+        {
+          "time": "5-15 min",
+          "title": "The Problem & Opportunity",
+          "slides": 5
+        },
+        {
+          "time": "15-30 min",
+          "title": "The Framework",
+          "slides": 10
+        },
+        {
+          "time": "30-40 min",
+          "title": "Case Studies & Examples",
+          "slides": 4
+        },
+        {
+          "time": "40-50 min",
+          "title": "Live Q&A",
+          "slides": 2
+        },
+        {
+          "time": "50-60 min",
+          "title": "Special Offer & Next Steps",
+          "slides": 1
+        }
+      ],
+      "interaction_points": [
+        "Poll: What is your biggest challenge with productive morning routine?",
+        "Chat: Type \"YES\" if this resonates",
+        "Q&A: Submit questions in the chat"
+      ],
+      "follow_up": "Send replay + resources within 24 hours"
+    }
+  }
+}

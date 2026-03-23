@@ -1,0 +1,47 @@
+{
+  "url": "https://equation-labs.co",
+  "timestamp": "2026-03-10T07:48:16.438Z",
+  "meta": {
+    "title": "Equation Labs",
+    "description": "Transforming waste into clean, carbon-negative energy with modular gasification technology for decentralized, sustainable solutions.",
+    "keywords": "MISSING",
+    "author": "MISSING",
+    "robots": "MISSING",
+    "viewport": "MISSING",
+    "ogTitle": "MISSING",
+    "ogDescription": "MISSING",
+    "ogImage": "MISSING",
+    "twitterCard": "MISSING",
+    "charset": "utf-8",
+    "canonical": "MISSING"
+  },
+  "seo": {
+    "h1Count": 0,
+    "h2Count": 0,
+    "hasH1": false,
+    "properH1": false,
+    "imgCount": 0,
+    "imgWithAlt": 0,
+    "imgAltPercent": 0,
+    "internalLinks": 0,
+    "hasSSL": true,
+    "wordCount": 89
+  },
+  "compliance": {
+    "impressum": false,
+    "privacyPolicy": false,
+    "cookieBanner": false,
+    "accessibility": false,
+    "termsOfService": false,
+    "hasSSL": true,
+    "gdprCompliant": false,
+    "jurisdiction": "EU/Germany"
+  },
+  "scores": {
+    "seo": 35,
+    "content": 0,
+    "compliance": 15,
+    "overall": 17
+  },
+  "rating": "POOR"
+}

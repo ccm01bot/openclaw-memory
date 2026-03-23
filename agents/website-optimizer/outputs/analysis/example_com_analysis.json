@@ -1,0 +1,47 @@
+{
+  "url": "https://example.com",
+  "timestamp": "2026-03-11T03:56:52.175Z",
+  "meta": {
+    "title": "Example Domain",
+    "description": "MISSING",
+    "keywords": "MISSING",
+    "author": "MISSING",
+    "robots": "MISSING",
+    "viewport": "width=device-width, initial-scale=1",
+    "ogTitle": "MISSING",
+    "ogDescription": "MISSING",
+    "ogImage": "MISSING",
+    "twitterCard": "MISSING",
+    "charset": "MISSING",
+    "canonical": "MISSING"
+  },
+  "seo": {
+    "h1Count": 1,
+    "h2Count": 0,
+    "hasH1": true,
+    "properH1": true,
+    "imgCount": 0,
+    "imgWithAlt": 0,
+    "imgAltPercent": 100,
+    "internalLinks": 1,
+    "hasSSL": true,
+    "wordCount": 19
+  },
+  "compliance": {
+    "impressum": false,
+    "privacyPolicy": false,
+    "cookieBanner": false,
+    "accessibility": false,
+    "termsOfService": false,
+    "hasSSL": true,
+    "gdprCompliant": false,
+    "jurisdiction": "EU/Germany"
+  },
+  "scores": {
+    "seo": 50,
+    "content": 23,
+    "compliance": 5,
+    "overall": 26
+  },
+  "rating": "POOR"
+}

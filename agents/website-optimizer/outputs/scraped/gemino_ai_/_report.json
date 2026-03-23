@@ -1,0 +1,18 @@
+{
+  "url": "https://gemino.ai/",
+  "scraped_at": "2026-03-09T14:32:23.188Z",
+  "output_dir": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/gemino_ai_",
+  "summary": {
+    "title": "Gemino AI Precision Solutions",
+    "description": "Gemino AI offers advanced AI solutions for precision tasks, data management, and AI training.",
+    "word_count": 6,
+    "seo_score": 35,
+    "compliance_score": 15,
+    "overall_rating": "POOR"
+  },
+  "files": {
+    "html": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/gemino_ai_/index.html",
+    "analysis": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/gemino_ai_/_analysis.json",
+    "compliance": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/gemino_ai_/_compliance.json"
+  }
+}

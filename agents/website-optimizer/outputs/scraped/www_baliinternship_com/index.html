@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <link href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699fb211360246c0119ee6af/b08c22622_MightyNetwork-profilepicture_EXVALight.jpg" rel="icon" type="image/svg+xml"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <link href="https://baliinternship.com/manifest.json" rel="manifest"/>
+  <title>
+   EX Venture Academy
+  </title>
+  <script crossorigin="" src="/assets/index-CyXZkAHq.js" type="module">
+  </script>
+  <link crossorigin="" href="/assets/index-Y0pskkRc.css" rel="stylesheet"/>
+  <script type="module">
+   if (window.self === window.top) {
+  let lastPath = "";
+  function getPageNameFromPath(path) {
+    const segments = path.split("/").filter(Boolean);
+    return segments[0] || null;
+  }
+  function trackPageView() {
+    const path = window.location.pathname;
+    if (path === lastPath) return;
+    lastPath = path;
+    const pageName = getPageNameFromPath(path) || "home";
+    const appId = "699fb211360246c0119ee6af";
+    if (!appId) return;
+    fetch(`/app-logs/${appId}/log-user-in-app/${pageName}`, {
+      method: "POST",
+    }).catch(() => {});
+  }
+  const originalPushState = history.pushState.bind(history);
+  history.pushState = function (...args) {
+    originalPushState(...args);
+    trackPageView();
+  };
+  const originalReplaceState = history.replaceState.bind(history);
+  history.replaceState = function (...args) {
+    originalReplaceState(...args);
+    trackPageView();
+  };
+  window.addEventListener("popstate", trackPageView);
+  trackPageView();
+}
+  </script>
+  <meta content="EX Venture Academy" property="og:title"/>
+  <meta content="Your launchpad to innovation. EX Venture Academy empowers aspiring entrepreneurs and professionals with cutting-edge internships, comprehensive academy programs, and invaluable mentorship. Discover success stories, join vibrant social events, and accelerate your career in a dynamic ecosystem." property="og:description"/>
+  <meta content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/699fb211360246c0119ee6af/b08c22622_MightyNetwork-profilepicture_EXVALight.jpg?width=1200&amp;height=630&amp;resize=contain" property="og:image"/>
+  <meta content="https://baliinternship.com" property="og:url"/>
+  <meta content="website" property="og:type"/>
+  <meta content="EX Venture Academy" property="og:site_name"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="EX Venture Academy" name="twitter:title"/>
+  <meta content="Your launchpad to innovation. EX Venture Academy empowers aspiring entrepreneurs and professionals with cutting-edge internships, comprehensive academy programs, and invaluable mentorship. Discover success stories, join vibrant social events, and accelerate your career in a dynamic ecosystem." name="twitter:description"/>
+  <meta content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/699fb211360246c0119ee6af/b08c22622_MightyNetwork-profilepicture_EXVALight.jpg?width=1200&amp;height=630&amp;resize=contain" name="twitter:image"/>
+  <meta content="https://baliinternship.com" name="twitter:url"/>
+  <meta content="Your launchpad to innovation. EX Venture Academy empowers aspiring entrepreneurs and professionals with cutting-edge internships, comprehensive academy programs, and invaluable mentorship. Discover success stories, join vibrant social events, and accelerate your career in a dynamic ecosystem." name="description"/>
+  <meta content="yes" name="mobile-web-app-capable"/>
+  <meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="EX Venture Academy" name="apple-mobile-web-app-title"/>
+  <link href="https://baliinternship.com" rel="canonical"/>
+ </head>
+ <body>
+  <div id="root">
+  </div>
+ </body>
+</html>

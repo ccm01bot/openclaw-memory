@@ -1,0 +1,53 @@
+{
+  "url": "https://example.com",
+  "timestamp": "2026-03-10T04:25:04.186Z",
+  "euGermany": {
+    "impressum": {
+      "required": true,
+      "present": false,
+      "location": null,
+      "issues": [
+        "Missing Impressum (legally required in Germany)"
+      ]
+    },
+    "privacyPolicy": {
+      "required": true,
+      "present": false,
+      "location": null,
+      "gdprCompliant": false,
+      "issues": [
+        "Missing Privacy Policy (GDPR requirement)"
+      ]
+    },
+    "cookieBanner": {
+      "required": true,
+      "present": false,
+      "compliant": false,
+      "issues": [
+        "Missing Cookie Consent Banner"
+      ]
+    },
+    "termsOfService": {
+      "required": true,
+      "present": false,
+      "location": null,
+      "issues": []
+    },
+    "accessibility": {
+      "required": false,
+      "present": false,
+      "standard": "WCAG 2.1 AA"
+    }
+  },
+  "technical": {
+    "ssl": true,
+    "cookiesSecure": false,
+    "dataRetention": null
+  },
+  "recommendations": [
+    "Add Impressum page with company details, contact info, and registration numbers",
+    "Add comprehensive Privacy Policy compliant with GDPR/DSGVO",
+    "Implement GDPR-compliant cookie consent banner with granular choices"
+  ],
+  "riskLevel": "HIGH"
+}

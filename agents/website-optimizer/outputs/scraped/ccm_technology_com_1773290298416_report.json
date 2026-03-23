@@ -1,0 +1,33 @@
+{
+  "url": "https://ccm-technology.com",
+  "timestamp": "2026-03-12T04:38:18.417Z",
+  "originalScore": 20,
+  "improvedScore": 30,
+  "fixes": [
+    "Added Schema.org structured data",
+    "Added semantic H1 tag"
+  ],
+  "analysis": {
+    "url": "https://ccm-technology.com",
+    "timestamp": "2026-03-12T04:38:18.412Z",
+    "meta": {
+      "title": "CCM Carbon Capture",
+      "description": null
+    },
+    "scores": {
+      "overall": 20,
+      "seo": 20,
+      "content": 24.65
+    },
+    "issues": [
+      "Missing meta description",
+      "No H1 tag"
+    ]
+  },
+  "compliance": {
+    "impressum": false,
+    "privacyPolicy": false,
+    "cookieBanner": false,
+    "termsOfService": false
+  }
+}

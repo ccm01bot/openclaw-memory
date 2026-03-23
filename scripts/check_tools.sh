@@ -1,0 +1,1 @@
+/Users/franzccm/.openclaw/scripts/check_tools.sh

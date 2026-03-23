@@ -1,0 +1,18 @@
+{
+  "url": "https://zero-x.co/",
+  "scraped_at": "2026-03-09T14:11:36.685Z",
+  "output_dir": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/zero_x_co_",
+  "summary": {
+    "title": "Zero-X",
+    "description": "A high-performance, next-generation platform for developers and businesses seeking extreme speed, minimal latency, and robust security.",
+    "word_count": 3,
+    "seo_score": 35,
+    "compliance_score": 15,
+    "overall_rating": "POOR"
+  },
+  "files": {
+    "html": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/zero_x_co_/index.html",
+    "analysis": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/zero_x_co_/_analysis.json",
+    "compliance": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/zero_x_co_/_compliance.json"
+  }
+}

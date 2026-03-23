@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-03-10T16:30:00.000Z",
+  "date": "2026-03-10",
+  "time": "9:30:00 AM",
+  "timezone": "America/Los_Angeles",
+  "status": "OPERATIONAL",
+  "session": {
+    "key": "agent:main:cron:4b4261ca-fb3e-4538-b85e-a56cccbeb10a",
+    "label": "Cron: Session Auto-Save Every 5 Minutes",
+    "model": "moonshot/kimi-k2.5",
+    "contextTokens": 256000,
+    "contextUsed": 0,
+    "contextPercent": 0,
+    "compactions": 0
+  },
+  "active_sessions": [
+    {
+      "key": "agent:main:cron:4b4261ca-fb3e-4538-b85e-a56cccbeb10a",
+      "label": "Cron: Session Auto-Save Every 5 Minutes",
+      "updatedAt": "2026-03-10T16:30:00Z"
+    },
+    {
+      "key": "agent:main:main",
+      "channel": "webchat",
+      "updatedAt": "2026-03-10T16:20:00Z"
+    },
+    {
+      "key": "agent:main:cron:c096c635-7d72-431c-90bb-ff8fcab6423a",
+      "label": "Cron: CCM Website Compliance Check",
+      "updatedAt": "2026-03-10T07:00:00Z"
+    },
+    {
+      "key": "agent:main:telegram:group:-1003763105245",
+      "channel": "telegram",
+      "updatedAt": "2026-03-08T12:50:43Z"
+    }
+  ],
+  "active_systems": [
+    "Platform Server (port 3000)",
+    "CCM Dashboard (port 3456)",
+    "Email Monitoring (franzai@agentmail.to)",
+    "12 Website Agents",
+    "Mission Control"
+  ],
+  "cron_jobs": [
+    {
+      "name": "Session Auto-Save",
+      "schedule": "Every 5 minutes",
+      "status": "active"
+    },
+    {
+      "name": "CCM Compliance Check",
+      "schedule": "Daily 8am CET",
+      "status": "active"
+    }
+  ],
+  "backup_stats": {
+    "total_backups": 15,
+    "retention_policy": "24 hours",
+    "backup_location": "~/.openclaw/workspace/memory/sessions/"
+  }
+}

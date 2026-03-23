@@ -1,0 +1,19 @@
+{
+  "url": "https://www.baliinternship.com",
+  "scraped_at": "2026-03-10T04:13:47.360Z",
+  "fetch_method": "nodejs",
+  "output_dir": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/www_baliinternship_com",
+  "summary": {
+    "title": "EX Venture Academy",
+    "description": "Your launchpad to innovation. EX Venture Academy empowers aspiring entrepreneurs and professionals with cutting-edge internships, comprehensive academy programs, and invaluable mentorship. Discover success stories, join vibrant social events, and accelerate your career in a dynamic ecosystem.",
+    "word_count": 90,
+    "seo_score": 35,
+    "compliance_score": 15,
+    "overall_rating": "POOR"
+  },
+  "files": {
+    "html": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/www_baliinternship_com/index.html",
+    "analysis": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/www_baliinternship_com/_analysis.json",
+    "compliance": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/www_baliinternship_com/_compliance.json"
+  }
+}

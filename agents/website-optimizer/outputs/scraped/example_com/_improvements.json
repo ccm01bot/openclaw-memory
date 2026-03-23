@@ -1,0 +1,19 @@
+{
+  "changes": [
+    "✅ Added/optimized title: \"Example - Innovative Solutions for 2026\"",
+    "✅ Added meta description",
+    "✅ Added charset UTF-8",
+    "✅ Added canonical URL",
+    "✅ Added robots meta tag",
+    "✅ Added Open Graph title",
+    "✅ Added Twitter Card tags",
+    "✅ Added H2 sections with content",
+    "✅ Added navigation with internal links",
+    "✅ Added footer with legal links",
+    "✅ Added substantial content"
+  ],
+  "originalScore": 26,
+  "newScore": 72,
+  "improvedFile": "/Users/franzccm/.openclaw/workspace/agents/website-optimizer/outputs/scraped/example_com/index_improved.html",
+  "scoreImprovement": 46
+}

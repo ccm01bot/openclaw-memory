@@ -1,0 +1,1 @@
+/Users/franzccm/.openclaw/agents/main/TOOLS.md

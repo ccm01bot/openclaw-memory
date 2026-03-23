@@ -1,0 +1,47 @@
+{
+  "url": "https://energaia-institut.com/",
+  "timestamp": "2026-03-09T14:05:43.164Z",
+  "meta": {
+    "title": "Energaia",
+    "description": "Pioneering the future of energy through bioengineering, genetics, and advanced energy systems. Discover sustainable solutions and strategic advisory for a carbon-neutral economy.",
+    "keywords": "MISSING",
+    "author": "MISSING",
+    "robots": "MISSING",
+    "viewport": "MISSING",
+    "ogTitle": "MISSING",
+    "ogDescription": "MISSING",
+    "ogImage": "MISSING",
+    "twitterCard": "MISSING",
+    "charset": "utf-8",
+    "canonical": "MISSING"
+  },
+  "seo": {
+    "h1Count": 0,
+    "h2Count": 0,
+    "hasH1": false,
+    "properH1": false,
+    "imgCount": 0,
+    "imgWithAlt": 0,
+    "imgAltPercent": 0,
+    "internalLinks": 0,
+    "hasSSL": true,
+    "wordCount": 3
+  },
+  "compliance": {
+    "impressum": false,
+    "privacyPolicy": false,
+    "cookieBanner": false,
+    "accessibility": false,
+    "termsOfService": false,
+    "hasSSL": true,
+    "gdprCompliant": false,
+    "jurisdiction": "EU/Germany"
+  },
+  "scores": {
+    "seo": 35,
+    "content": 0,
+    "compliance": 15,
+    "overall": 17
+  },
+  "rating": "POOR"
+}

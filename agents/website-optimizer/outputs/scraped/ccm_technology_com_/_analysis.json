@@ -1,0 +1,47 @@
+{
+  "url": "https://ccm-technology.com/",
+  "timestamp": "2026-03-11T05:07:05.014Z",
+  "meta": {
+    "title": "CCM Carbon Capture",
+    "description": "An innovative platform showcasing CCM Technologies",
+    "keywords": "MISSING",
+    "author": "MISSING",
+    "robots": "MISSING",
+    "viewport": "MISSING",
+    "ogTitle": "MISSING",
+    "ogDescription": "MISSING",
+    "ogImage": "MISSING",
+    "twitterCard": "MISSING",
+    "charset": "utf-8",
+    "canonical": "MISSING"
+  },
+  "seo": {
+    "h1Count": 0,
+    "h2Count": 0,
+    "hasH1": false,
+    "properH1": false,
+    "imgCount": 0,
+    "imgWithAlt": 0,
+    "imgAltPercent": 100,
+    "internalLinks": 0,
+    "hasSSL": true,
+    "wordCount": 3
+  },
+  "compliance": {
+    "impressum": false,
+    "privacyPolicy": false,
+    "cookieBanner": false,
+    "accessibility": false,
+    "termsOfService": false,
+    "hasSSL": true,
+    "gdprCompliant": false,
+    "jurisdiction": "EU/Germany"
+  },
+  "scores": {
+    "seo": 35,
+    "content": 5,
+    "compliance": 15,
+    "overall": 18
+  },
+  "rating": "POOR"
+}

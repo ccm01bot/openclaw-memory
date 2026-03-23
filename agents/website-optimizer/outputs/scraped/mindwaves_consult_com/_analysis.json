@@ -1,0 +1,47 @@
+{
+  "url": "https://mindwaves-consult.com",
+  "timestamp": "2026-03-09T14:17:11.502Z",
+  "meta": {
+    "title": "Mindwaves",
+    "description": "Mindwaves Consulting connects businesses with elite software and marketing talent, streamlining the process of finding and integrating expert developers and marketers for technological innovation and competitive advantage.",
+    "keywords": "MISSING",
+    "author": "MISSING",
+    "robots": "MISSING",
+    "viewport": "MISSING",
+    "ogTitle": "MISSING",
+    "ogDescription": "MISSING",
+    "ogImage": "MISSING",
+    "twitterCard": "MISSING",
+    "charset": "utf-8",
+    "canonical": "MISSING"
+  },
+  "seo": {
+    "h1Count": 0,
+    "h2Count": 0,
+    "hasH1": false,
+    "properH1": false,
+    "imgCount": 0,
+    "imgWithAlt": 0,
+    "imgAltPercent": 0,
+    "internalLinks": 0,
+    "hasSSL": true,
+    "wordCount": 3
+  },
+  "compliance": {
+    "impressum": false,
+    "privacyPolicy": false,
+    "cookieBanner": false,
+    "accessibility": false,
+    "termsOfService": false,
+    "hasSSL": true,
+    "gdprCompliant": false,
+    "jurisdiction": "EU/Germany"
+  },
+  "scores": {
+    "seo": 35,
+    "content": 0,
+    "compliance": 15,
+    "overall": 17
+  },
+  "rating": "POOR"
+}

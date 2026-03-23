@@ -1,0 +1,1 @@
+/Users/franzccm/.openclaw/scripts/send_eod_report.sh

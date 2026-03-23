@@ -1,0 +1,72 @@
+{
+  "keyword": "intermittent fasting",
+  "content_type": "guide",
+  "search_intent": "informational",
+  "search_volume": "1K-10K monthly",
+  "difficulty": "medium",
+  "content_gaps": [
+    "Step-by-step visual guides missing",
+    "No comparison tables in top results",
+    "Lack of expert quotes/citations",
+    "Missing FAQ section"
+  ],
+  "competitor_analysis": {
+    "avg_word_count": 1800,
+    "common_headings": [
+      "Introduction",
+      "Benefits",
+      "How to",
+      "Tips",
+      "Conclusion"
+    ],
+    "weak_points": [
+      "Outdated information (2+ years old)",
+      "Poor mobile formatting",
+      "No internal linking",
+      "Missing schema markup"
+    ]
+  },
+  "keyword_opportunities": {
+    "primary": "intermittent fasting",
+    "secondary": [
+      "intermittent fasting guide",
+      "intermittent fasting tips",
+      "best intermittent fasting",
+      "intermittent fasting for beginners"
+    ],
+    "long_tail": [
+      "how to intermittent fasting step by step",
+      "intermittent fasting complete tutorial",
+      "what is intermittent fasting and how does it work"
+    ],
+    "questions": [
+      "What is intermittent fasting?",
+      "How to get started with intermittent fasting?",
+      "Is intermittent fasting worth it?",
+      "intermittent fasting vs alternatives"
+    ]
+  },
+  "content_recommendations": {
+    "target_word_count": 2000,
+    "suggested_structure": [
+      "H1: Primary keyword + compelling hook",
+      "Introduction: Problem + promise + proof",
+      "H2: What is [keyword]?",
+      "H2: Why [keyword] matters",
+      "H2: How to [keyword] (step-by-step)",
+      "H3: Step 1",
+      "H3: Step 2",
+      "H3: Step 3",
+      "H2: Common mistakes to avoid",
+      "H2: Tips for success",
+      "H2: FAQ",
+      "Conclusion: Summary + CTA"
+    ],
+    "media_suggestions": [
+      "Infographic showing process",
+      "Comparison table",
+      "Before/after screenshots",
+      "Video tutorial embed"
+    ]
+  }
+}

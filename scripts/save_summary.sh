@@ -1,0 +1,1 @@
+/Users/franzccm/.openclaw/scripts/save_summary.sh

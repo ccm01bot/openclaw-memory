@@ -1,0 +1,1 @@
+/Users/franzccm/.openclaw/agents/main/OCR_PROTOCOL.md

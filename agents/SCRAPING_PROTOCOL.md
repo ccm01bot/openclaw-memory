@@ -1,0 +1,1 @@
+/Users/franzccm/.openclaw/agents/main/SCRAPING_PROTOCOL.md

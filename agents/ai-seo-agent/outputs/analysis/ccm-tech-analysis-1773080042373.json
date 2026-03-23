@@ -1,0 +1,86 @@
+{
+  "company": "CCM Technology",
+  "website": "https://ccm-technology.com",
+  "analyzed_at": "2026-03-09T18:14:02.373Z",
+  "llm_readiness_score": 0,
+  "categories": {
+    "content": {
+      "score": 0,
+      "max_score": 25,
+      "checks": {
+        "comprehensive_guides": false,
+        "faq_sections": false,
+        "author_bylines": false,
+        "publication_dates": false,
+        "word_count_adequate": false
+      }
+    },
+    "technical": {
+      "score": 0,
+      "max_score": 25,
+      "checks": {
+        "schema_markup": false,
+        "semantic_html": false,
+        "mobile_friendly": false,
+        "page_speed": false,
+        "https_enabled": false
+      }
+    },
+    "authority": {
+      "score": 0,
+      "max_score": 25,
+      "checks": {
+        "linkedin_presence": false,
+        "crunchbase_listing": false,
+        "wikipedia_mention": false,
+        "industry_publications": false,
+        "backlinks_authoritative": false
+      }
+    },
+    "entity": {
+      "score": 0,
+      "max_score": 25,
+      "checks": {
+        "knowledge_panel": false,
+        "wikidata_entry": false,
+        "consistent_nap": false,
+        "founder_visibility": false,
+        "parent_organization_linked": false
+      }
+    }
+  },
+  "recommendations": [
+    "Add Organization schema markup to homepage",
+    "Create comprehensive \"What is [topic]\" guide (2,000+ words)",
+    "Add FAQ section with 10+ Q&A pairs to homepage",
+    "Implement Article schema on all blog posts",
+    "Add author bylines with credentials to all content",
+    "Create LinkedIn Company page if not exists",
+    "Submit to Crunchbase for entity authority",
+    "Ensure consistent NAP across web presence",
+    "Add publication and \"last updated\" dates",
+    "Optimize for Core Web Vitals"
+  ],
+  "priority_actions": [
+    {
+      "action": "Install Organization schema",
+      "priority": "Critical",
+      "effort": "Low"
+    },
+    {
+      "action": "Create cornerstone content",
+      "priority": "High",
+      "effort": "Medium"
+    },
+    {
+      "action": "Add FAQ sections",
+      "priority": "High",
+      "effort": "Low"
+    },
+    {
+      "action": "Set up brand monitoring",
+      "priority": "Medium",
+      "effort": "Low"
+    }
+  ]
+}

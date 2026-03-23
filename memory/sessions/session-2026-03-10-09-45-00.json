@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-03-10T09:45:00-07:00",
+  "timestamp_unix": 1771581900,
+  "session_id": "agent:main:main",
+  "timezone": "America/Los_Angeles",
+  "runtime": {
+    "agent": "main",
+    "host": "julien's Mac mini",
+    "repo": "/Users/franzccm/.openclaw/workspace",
+    "os": "Darwin 24.6.0 (arm64)",
+    "node": "v25.6.1",
+    "model": "moonshot/kimi-k2.5"
+  },
+  "active_tasks": [
+    {
+      "id": "cron:4b4261ca-fb3e-4538-b85e-a56cccbeb10a",
+      "name": "Session Auto-Save Every 5 Minutes",
+      "type": "cron",
+      "status": "running"
+    }
+  ],
+  "recent_conversations": [
+    {
+      "role": "system",
+      "summary": "Heartbeat poll - Session Auto-Save triggered",
+      "time": "2026-03-10T09:45:00-07:00"
+    }
+  ],
+  "system_status": {
+    "memory_files": {
+      "SOUL.md": "present",
+      "USER.md": "present",
+      "TOOLS.md": "present",
+      "MEMORY.md": "present",
+      "AGENTS.md": "present",
+      "BOOTSTRAP.md": "present",
+      "HEARTBEAT.md": "present",
+      "IDENTITY.md": "present"
+    },
+    "mission_control": {
+      "database": "~/.openclaw/memory-data/mission-control.json",
+      "session_log": "~/.openclaw/memory-data/session-log.jsonl"
+    },
+    "ccm_dashboard": {
+      "url": "http://localhost:3456",
+      "database": "~/.openclaw/memory-data/ccrm.json"
+    }
+  },
+  "backups_retention": "24 hours",
+  "cron_job_id": "4b4261ca-fb3e-4538-b85e-a56cccbeb10a"
+}

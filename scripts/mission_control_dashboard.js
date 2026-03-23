@@ -1,0 +1,1 @@
+/Users/franzccm/.openclaw/scripts/mission_control_dashboard.js

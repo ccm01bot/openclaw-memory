@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-03-10T17:15:00Z",
+  "local_time": "Tuesday, March 10th, 2026 — 9:15 AM (America/Los_Angeles)",
+  "session_key": "agent:main:cron:4b4261ca-fb3e-4538-b85e-a56cccbeb10a",
+  "job_id": "4b4261ca-fb3e-4538-b85e-a56cccbeb10a",
+  "job_name": "Session Auto-Save",
+  "system_status": {
+    "version": "OpenClaw 2026.2.9 (33c75cb)",
+    "model": "moonshot/kimi-k2.5",
+    "context": "0/256k (0%)",
+    "compactions": 0,
+    "runtime": "direct",
+    "thinking": "off",
+    "elevated": true
+  },
+  "active_tasks": [
+    {
+      "name": "Session Auto-Save",
+      "schedule": "Every 5 minutes",
+      "job_id": "4b4261ca-fb3e-4538-b85e-a56cccbeb10a",
+      "type": "cron",
+      "status": "running"
+    }
+  ],
+  "recent_activity": [
+    {
+      "type": "cron_execution",
+      "job": "Session Auto-Save",
+      "time": "2026-03-10T17:15:00Z",
+      "action": "auto-save triggered"
+    }
+  ],
+  "backup_info": {
+    "type": "automatic",
+    "retention_hours": 24,
+    "cleanup_enabled": true
+  }
+}

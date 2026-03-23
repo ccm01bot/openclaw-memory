@@ -1,0 +1,47 @@
+{
+  "url": "https://gemino.ai/",
+  "timestamp": "2026-03-09T14:32:23.183Z",
+  "meta": {
+    "title": "Gemino AI Precision Solutions",
+    "description": "Gemino AI offers advanced AI solutions for precision tasks, data management, and AI training.",
+    "keywords": "MISSING",
+    "author": "MISSING",
+    "robots": "MISSING",
+    "viewport": "MISSING",
+    "ogTitle": "MISSING",
+    "ogDescription": "MISSING",
+    "ogImage": "MISSING",
+    "twitterCard": "MISSING",
+    "charset": "utf-8",
+    "canonical": "MISSING"
+  },
+  "seo": {
+    "h1Count": 0,
+    "h2Count": 0,
+    "hasH1": false,
+    "properH1": false,
+    "imgCount": 0,
+    "imgWithAlt": 0,
+    "imgAltPercent": 0,
+    "internalLinks": 0,
+    "hasSSL": true,
+    "wordCount": 6
+  },
+  "compliance": {
+    "impressum": false,
+    "privacyPolicy": false,
+    "cookieBanner": false,
+    "accessibility": false,
+    "termsOfService": false,
+    "hasSSL": true,
+    "gdprCompliant": false,
+    "jurisdiction": "EU/Germany"
+  },
+  "scores": {
+    "seo": 35,
+    "content": 0,
+    "compliance": 15,
+    "overall": 17
+  },
+  "rating": "POOR"
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quick Test</title>
+    <style>
+        body { font-family: Arial; padding: 40px; max-width: 800px; margin: 0 auto; }
+        button { padding: 15px 30px; margin: 10px; font-size: 16px; cursor: pointer; }
+        #result { background: #f5f5f5; padding: 20px; margin-top: 20px; border-radius: 8px; white-space: pre-wrap; }
+        .loading { color: #667eea; }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <h1>Website Optimizer - Quick Test</h1>
+    
+    <h2>Test Content Generation</h2>
+    <button onclick="testContent()">Generate Article</button>
+    
+    <h2>Test SEO Scrape</h2>
+    <button onclick="testScrape()">Scrape example.com</button>
+    
+    <div id="result">Click a button to test...</div>
+
+    <script>
+        async function testContent() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<span class="loading">Generating article...</span>';
+            
+            try {
+                const res = await fetch('/api/website-content', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({topic: 'Test Topic', keywords: 'test', publish: false})
+                });
+                const data = await res.json();
+                
+                if (data.error) {
+                    result.innerHTML = '<span class="error">Error: ' + data.error + '</span>';
+                } else {
+                    result.innerHTML = '<span class="success">✅ SUCCESS!</span>\n\n' +
+                        '<strong>Topic:</strong> ' + data.topic + '\n' +
+                        '<strong>Word Count:</strong> ' + data.wordCount + '\n' +
+                        '<strong>Generated:</strong> ' + (data.generated ? 'Yes' : 'No') + '\n\n' +
+                        '<strong>Preview (first 500 chars):</strong>\n' + 
+                        data.preview.substring(0, 500) + '...';
+                }
+            } catch (e) {
+                result.innerHTML = '<span class="error">Error: ' + e.message + '</span>';
+            }
+        }
+        
+        async function testScrape() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<span class="loading">Scraping...</span>';
+            
+            try {
+                const res = await fetch('/api/website-scrape', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({url: 'https://example.com'})
+                });
+                const data = await res.json();
+                
+                if (data.error) {
+                    result.innerHTML = '<span class="error">Error: ' + data.error + '</span>';
+                } else {
+                    result.innerHTML = '<span class="success">✅ SUCCESS!</span>\n\n' +
+                        '<strong>URL:</strong> ' + data.url + '\n' +
+                        '<strong>Original Score:</strong> ' + data.original_score + '/100\n' +
+                        '<strong>Improved Score:</strong> ' + data.improved_score + '/100\n' +
+                        '<strong>Improvement:</strong> +' + data.score_improvement + '\n' +
+                        '<strong>Changes:</strong> ' + data.improvements.changes.length + ' optimizations applied';
+                }
+            } catch (e) {
+                result.innerHTML = '<span class="error">Error: ' + e.message + '</span>';
+            }
+        }
+    </script>
+</body>
+</html>
